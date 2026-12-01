@@ -36,11 +36,11 @@ header svg{position:absolute;right:-30px;top:50%;transform:translateY(-50%);heig
 .shared{border:2px solid var(--orange)}
 .shared p{margin:2px 0}
 .linkbox{font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav a{display:grid;place-items:center;min-height:52px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
 nav a svg{width:22px;height:22px;margin-bottom:2px}
 nav a[aria-current=page]{color:var(--red);background:var(--dough)}
-@media(min-width:900px){body{padding-bottom:0}nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,max-content);gap:6px;padding:6px max(4vw,14px)}nav a{grid-auto-flow:column;gap:8px;padding:0 18px}nav a svg{margin:0}}
+@media(min-width:900px){body{padding-bottom:0}nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(3,max-content);gap:6px;padding:6px max(4vw,14px)}nav a{grid-auto-flow:column;gap:8px;padding:0 18px}nav a svg{margin:0}}
 .wrap{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 40px;display:grid;gap:18px}
 @media(min-width:900px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.side{position:sticky;top:76px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -158,7 +158,6 @@ td.r,th.r{text-align:right;white-space:nowrap}
   <a href="#rechner" data-view="rechner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Rechner</a>
   <a href="#timer" data-view="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</a>
   <a href="#rezepte" data-view="rezepte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Rezepte</a>
-  <a href="#quellen" data-view="quellen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Quellen</a>
 </nav>
 
 <!-- RECHNER -->
@@ -298,7 +297,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 
     <div class="field">
       <div class="lab"><span>Teigführung</span></div>
-      <div class="seg" data-key="meth"><button data-v="direkt">Direkt</button><button data-v="poolish">Poolish</button><button data-v="biga">Biga</button><button data-v="sauer">Sauerteig</button></div>
+      <div class="seg" data-key="meth"><button data-v="direkt">Direkt</button><button data-v="poolish">Poolish</button><button data-v="biga">Biga</button></div>
       <p class="small" id="methInfo"></p>
       <div class="sub" id="poolBox">
         <div class="lab"><label for="pAnteil">Poolish-Anteil am Mehl</label><output id="pAnteilOut"></output></div>
@@ -311,7 +310,6 @@ td.r,th.r{text-align:right;white-space:nowrap}
         <input type="range" id="bAnteil" min="20" max="100" step="5">
         <p class="small" id="bigaInfo"></p>
       </div>
-      <p class="small" id="sauerInfo"></p>
     </div>
 
     <div class="field" id="ytField">
@@ -360,7 +358,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
       <label class="check"><input type="checkbox" id="loss"> Teigrest einplanen (+2 %, bleibt in Schüssel und an den Händen)</label>
     </div>
 
-    <p class="note">Alle Mengen sind Richtwerte. Wie sie entstehen und wie gut sie zu veröffentlichten Rezepten passen, steht unter <a href="#quellen">Quellen</a>.</p>
+    <p class="note">Alle Mengen sind Richtwerte. Hefe, Mehl, Kühlschrank und Küche sind bei jedem etwas anders. Notiere dir nach dem Backen, wie es lief, und justiere beim nächsten Mal nach.</p>
   </section>
 </div>
 
@@ -412,73 +410,17 @@ td.r,th.r{text-align:right;white-space:nowrap}
   </section>
 </div>
 
-<!-- QUELLEN -->
-<div class="wrap view prose" id="v-quellen" hidden>
-  <section class="card">
-    <h2 class="sec">Woher kommen die Hefemengen?</h2>
-    <p>Die App rechnet die Gare in <b>„Stunden bei 22 °C“</b> um und liest daraus die Hefemenge ab. Die Formel dafür ist an veröffentlichten Rezepten und Hefetabellen ausgerichtet:</p>
-    <p><b>Frischhefe in % vom Mehl ≈ 17 × t<sup>−1,65</sup></b>, wobei t die umgerechnete Gärzeit ist.</p>
-    <p><b>Wärme:</b> Alle 8 °C wärmer arbeitet die Hefe etwa doppelt so schnell. <b>Kühlschrank:</b> Eine Stunde zählt wie etwa 0,35 Stunden bei 22 °C. Das ist mehr, als die Kälte allein vermuten lässt, weil ein Teig im Haushaltskühlschrank Stunden zum Abkühlen braucht und diese Kühlschränke meist 5–8 °C haben.</p>
-    <p><b>Trockenhefe</b> = ein Drittel der Frischhefe. <b>Teiglinge im Kühlschrank:</b> Die letzten 2 Stunden vor dem Backen zählen als Raumtemperatur, weil sie dann zum Akklimatisieren draußen liegen.</p>
-  </section>
-
-  <section class="card">
-    <h2 class="sec">Vergleich mit veröffentlichten Werten</h2>
-    <p class="small">Werte der Quellen umgerechnet auf Frischhefe in % vom Mehl. Die Spalte „App“ rechnet live mit derselben Formel wie der Rechner (Raumtemperatur 21 °C, wenn die Quelle keine nennt).</p>
-    <div class="scroll" style="display:block"><table class="stack" id="refTable"></table></div>
-    <p class="hint" id="refSummary"></p>
-  </section>
-
-  <section class="card">
-    <h2 class="sec">Welches Mehl für welche Gare?</h2>
-    <p><b>Die Type sagt nichts über die Stärke.</b> Die deutsche Type-Zahl gibt den Mineralstoffgehalt an (Type 405 = 405 mg Mineralstoffe pro 100 g). Ob ein Teig lange Gare aushält, hängt vom Gluten ab, und dafür ist der <b>Eiweißgehalt</b> auf der Packung der beste Anhaltspunkt. Deshalb fragt die App beides ab.</p>
-    <p><b>Grundlage:</b> Die AVPN empfiehlt für 24 h Gare ein deutlich stärkeres Mehl als für 8 h. Die Mehlstärke (in Italien als W-Wert angegeben) lässt sich grob über das Eiweiß abschätzen: mittlere Pizzamehle haben etwa 10–12,5 %, starke Mehle über 13 %. Die AVPN-Werte gelten für Pizzerien, deshalb sind die Grenzen der App für zu Hause etwas großzügiger.</p>
-    <div class="scroll" style="display:block"><table class="stack" id="flourTable"></table></div>
-    <p class="small" style="margin-top:8px">Die Gare-Grenze gilt für die umgerechnete Gärzeit: Eine wärmere Küche verkürzt die erlaubte Zeit. <b>Type 812 / 1050 / Vollkorn:</b> nehmen mehr Wasser auf (+2 / +4 / +6 % Hydration), die Kleie schwächt aber das Gluten (−10 / −20 / −30 % Gare). <b>Dinkel 630:</b> empfindlicheres Gluten (−3 % Hydration, −25 % Gare). Biga nur mit Weizenmehl Type 405–1050.</p>
-  </section>
-
-  <section class="card">
-    <h2 class="sec">Weitere Faustregeln</h2>
-    <p><b>Profi-Teige sind nicht vergleichbar:</b> Die AVPN schreibt selbst, dass bei größeren Teigmengen anteilig weniger Hefe nötig ist. In großen Kesseln in der Pizzeria bleibt der Teig länger warm. Deshalb liegt die App bei den AVPN-Werten bewusst höher.</p>
-    <p><b>Poolish:</b> 100 % Hydration. Die Hefe im Hauptteig wird um den Poolish-Anteil reduziert, also etwa um ein Drittel bei 30 %. Weekend Bakery empfiehlt ein Drittel bis die Hälfte.</p>
-    <p><b>Biga:</b> 44 % Wasser und 1 % Frischhefe auf das Biga-Mehl, 16–18 Stunden bei 16–18 °C, mit kräftigem Weizenmehl (in der App ab 12,5 g Eiweiß). Bei 50 % Biga oder mehr kommt keine weitere Hefe in den Hauptteig.</p>
-    <p><b>Sauerteig:</b> Üblich sind 10–30 % aktives Anstellgut, für Einsteiger 15–20 % mit 24 Stunden kalter Gare. Die App skaliert ab 18 % bei rund 12 umgerechneten Stunden. Das ist die ungenaueste Rechnung, weil jedes Anstellgut anders stark ist.</p>
-    <p><b>Wassertemperatur</b> nach der Bäcker-Formel: (Ziel-Teigtemperatur − Knet-Erwärmung) × 2 − Mehltemperatur. Mit Vorteig wird × 3 gerechnet und zusätzlich die Vorteig-Temperatur abgezogen.</p>
-    <h3 style="margin-top:16px">Quellen</h3>
-    <ul id="srcList"></ul>
-    <p class="note">Hefe, Mehl, Kühlschrank und Küche sind bei jedem anders. Die Zahlen sind ein guter Startpunkt. Wirklich passend werden sie, wenn du nach dem Backen notierst, wie es lief, und beim nächsten Mal nachjustierst.</p>
-  </section>
-</div>
-
 <footer>Teigliebe · Brot &amp; Pizza einfach erklärt · <a href="https://www.youtube.com/@teigliebe" target="_blank" rel="noopener">youtube.com/@teigliebe</a><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 
 <script>
 {
 /* ---------- Modell ---------- */
-const A=17,N=1.65,DOUBLE=8,FRIDGE=0.35,CAP=5;
+const A=17,N=1.65,DOUBLE=8,FRIDGE=0.13,FRIDGE_LIM=0.35,CAP=5;
+/* FRIDGE: Hefe-Aktivität im Kühlschrank (Teigliebe-Abgleich, Dez. 2026).
+   FRIDGE_LIM: Belastung des Mehls (Enzyme arbeiten in der Kälte weiter) – für die Mehl-Grenzen. */
 const rate=T=>2**((T-22)/DOUBLE);
 const yeastFor=teq=>Math.min(CAP,A*Math.pow(Math.max(teq,0.5),-N));
 
-const SRC={
-  avpn:['AVPN, Disciplinare 2022','https://www.pizzanapoletana.org/public/pdf/Disciplinare_AVPN_2022.pdf'],
-  garage:['garage.pizza, Antonio Fucito: Yeast for Pizza','https://garage.pizza/?p=117008'],
-  khymos:['Khymos (Martin Lersch): How much yeast?','https://khymos.org/?p=4440'],
-  mv:['MissVickie: Fresh Yeast for Pizza Calculator','https://missvickie.com/fresh-yeast-pizza-flour-calculator/'],
-  neff:['NEFF: Rezept Neapolitanische Pizza (PDF)','https://media3.neff-international.com/Documents/18067395_NEFF_Rezepte_Neapolitanische_Pizza.pdf'],
-  grill:['Grillfürst: Pizzateig klebt','https://www.grillfuerst.de/magazin/bbq-guides/pizzateig-klebt/'],
-  henssler:['heidelberg24: Steffen Hensslers Pizzateig','https://www.heidelberg24.de/ratgeber/steffen-hensslers-pizzateig-rezept-mit-diesem-simplen-trick-gelingt-der-boden-wie-in-italien-zr-94440596.html'],
-  hd:['heidelberg24: Italienischer Pizzateig','https://www.heidelberg24.de/ratgeber/rezept-fuer-echt-italienischen-pizzateig-sieben-geheimnisse-die-sie-kennen-sollten-zr-94122508.html'],
-  kg:['Küchengötter: 24-Stunden-Pizzateig (PDF)','https://www.kuechengoetter.de/rezepte/download/24-Stunden-Pizzateig-91951.pdf'],
-  fl:['The Fresh Loaf: Gärung verdoppelt sich etwa alle 8–10 °C','https://www.thefreshloaf.com/comment/553914'],
-  pmq:['PMQ Pizza Magazine: Umrechnung Frisch- zu Trockenhefe','https://issuu.com/pmqpizzamagazine/docs/dec2022-book/s/17677434'],
-  wb:['Weekend Bakery: Poolish und Hefemenge','https://www.weekendbakery.com/posts/a-pizza-adventure-part-ii-new-24h-dough-recipe/'],
-  biga:['Erre4M: Biga und Poolish','https://www.erre4m-shop.com/en/blog/two-is-better-than-one/'],
-  biga2:['Scatti di Gusto: Biga und Mehlstärke','https://www.scattidigusto.it/2017/01/27/lezioni-di-pizza-biga-vincente/'],
-  sd:['Pizza-Guide: Sauerteig-Pizza, Levain-Anteil','https://pizza-recipe-theta.vercel.app/guides/sourdough'],
-  wasser:['Hessischer Bildungsserver: Zugusstemperatur berechnen (PDF)','https://djaco.bildung.hessen.de/materialien/beruf/gastgewerbe/fachstufe/weizenkleingeback/weizenkleingebacke-hilfekarten.pdf'],
-  type:['Öko-Test: Was die Mehl-Type bedeutet','https://www.oekotest.de/essen-trinken/Mehl-Typen-Was-bedeuten-die-Zahlen-auf-dem-Mehl_11593_1.html'],
-  wiki:['Wikipedia: Wheat flour – Mehlstärke (W) und Eiweißgehalt','https://en.wikipedia.org/wiki/Wheat_flour']
-};
 /* ---------- Mehl ---------- */
 const FLOURS=[['405','Weizen 405'],['550','Weizen 550'],['812','Weizen 812'],['1050','Weizen 1050'],['vk','Weizenvollkorn'],['d630','Dinkel 630']];
 const FADJ={'405':[0,1],'550':[0,1],'812':[2,.9],'1050':[4,.8],'vk':[6,.7],'d630':[-3,.75]};
@@ -489,23 +431,6 @@ function limitsFor(type,p){
   return {teq:b[2]*a[1],h:Math.min(80,b[3]+a[0]),pool:b[4],biga:b[5]&&type!=='vk'&&type!=='d630'};
 }
 const limits=s=>flourOk(s)?limitsFor(s.flourType,s.protein):null;
-const REFS=[
-  ['avpn','8 h bei 23 °C (Profi-Großteig)','1,5 g auf 1 l Wasser ≈ 0,08 %',0.083,8,23,0,true],
-  ['avpn','24 h bei 23 °C (Profi-Großteig)','0,3 g auf 1 l Wasser ≈ 0,02 %',0.017,24,23,0,true],
-  ['garage','8–24 h Raumtemperatur','0,1 %',0.1,16,21,0],
-  ['khymos','20 h bei 20 °C','0,48 g Trockenhefe/kg ≈ 0,14 %',0.144,20,20,0],
-  ['mv','3–5 h bei 23–27 °C','1,2–2,4 %',1.7,4,25.5,0],
-  ['mv','6–12 h bei 20–22 °C','0,45–1,1 %',0.75,9,21,0],
-  ['mv','18–30 h kalt','0,15–0,45 %',0.3,2,21,24],
-  ['mv','48–72 h kalt','0,04–0,18 %',0.1,2,21,60],
-  ['garage','24–48 h Kühlschrank','0,3 %',0.3,2,21,34],
-  ['neff','18–48 h Kühlschrank','1 g auf 550 g ≈ 0,18 %',0.18,2,21,31],
-  ['grill','1 h + 20 h Kühlschrank','0,5 g auf 170 g ≈ 0,29 %',0.29,1,21,20],
-  ['grill','1 h + 40 h Kühlschrank','0,3 g auf 170 g ≈ 0,18 %',0.18,1,21,40],
-  ['henssler','24–48 h kühl','1–2 g auf 575 g ≈ 0,17–0,35 %',0.26,2,21,36],
-  ['hd','24–72 h Kühlschrank + 2 h','3 g auf 1 kg = 0,3 %',0.3,2,21,48],
-  ['kg','30 min + 24 h Kühlschrank','5 g auf 500 g = 1 %',1.0,2.5,21,24]
-];
 
 /* ---------- Zustand ---------- */
 const PRESETS=[
@@ -516,7 +441,6 @@ const PRESETS=[
   {id:'fast',name:'Schnell',sub:'3 h, Notlösung',v:{meth:'direkt',h:62,s:2.8,sh:1,sl:'raum',kh:2,kl:'raum',oilOn:false,sugarOn:false}},
   {id:'pool',name:'Poolish',sub:'30 %, 2 Tage',v:{meth:'poolish',pAnteil:30,pH:16,h:68,s:2.8,sh:20,sl:'kuehl',kh:4,kl:'raum',oilOn:false,sugarOn:false}},
   {id:'biga',name:'Biga',sub:'50 %, ohne extra Hefe',v:{meth:'biga',bAnteil:50,h:65,s:2.8,sh:1,sl:'raum',kh:6,kl:'raum',oilOn:false,sugarOn:false}},
-  {id:'sauer',name:'Sauerteig',sub:'24 h kalt',v:{meth:'sauer',h:65,s:2.8,sh:4,sl:'raum',kh:24,kl:'kuehl',oilOn:false,sugarOn:false}},
   {id:'haus',name:'Haushaltsofen',sub:'mit Öl und Zucker',v:{meth:'direkt',h:62,s:2.5,sh:20,sl:'kuehl',kh:3,kl:'raum',oilOn:true,oil:2,sugarOn:true,sugar:1}}
 ];
 const WEIGHTS=[200,230,250,280,300];
@@ -525,6 +449,7 @@ const K_ST='pizzateig-rechner-v2',K_REC='pizzateig-rezepte',K_GARE='pizzateig-ga
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let st={...DEF,...load(K_ST,{})};
+if(st.meth==='sauer')st.meth='direkt'; /* Sauerteig wurde im Dez. 2026 entfernt */
 if(st.oven==='effeuno')st.oven='elektro';
 
 const $=id=>document.getElementById(id);
@@ -535,11 +460,12 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Berechnung ---------- */
-function teqMain(s=st){
+const teqLim=(s=st)=>teqMain(s,FRIDGE_LIM);
+function teqMain(s=st,F=FRIDGE){
   const rT=rate(s.rt);
-  const stock=s.sh*(s.sl==='kuehl'?FRIDGE:rT);
+  const stock=s.sh*(s.sl==='kuehl'?F:rT);
   let stueck;
-  if(s.kl==='kuehl'&&s.kh>=3)stueck=(s.kh-2)*FRIDGE+2*rT; else stueck=s.kh*(s.kl==='kuehl'?FRIDGE:rT);
+  if(s.kl==='kuehl'&&s.kh>=3)stueck=(s.kh-2)*F+2*rT; else stueck=s.kh*(s.kl==='kuehl'?F:rT);
   return stock+stueck;
 }
 function calc(s=st){
@@ -555,7 +481,7 @@ function calc(s=st){
     pre={kind:'biga',share,hyd:0.44,yp:1,hours:clamp(16*rate(17)/rate(s.rt),8,30)};
     mainY=model*Math.max(0,1-2*share);
   }else if(s.meth==='sauer'){
-    pre={kind:'sauer',lp:clamp(18*(12.1/teq),5,40)};mainY=0;
+    pre={kind:'sauer',lp:clamp(18*(12.1/teqLim(s)),5,40)};mainY=0;
   }
   const add=(s.oilOn?s.oil:0)+(s.sugarOn?s.sugar:0);
   let yTot=mainY/div;if(pre&&pre.kind!=='sauer')yTot+=pre.share*pre.yp/div;
@@ -583,7 +509,7 @@ function checkFlour(s,lim){
   if(s.h>lim.h)v.push(`Hydration ${s.h} %, dein Mehl schafft etwa ${lim.h} %`);
   if(s.meth==='poolish'&&!lim.pool)v.push('Poolish braucht mindestens 10,5 g Eiweiß');
   if(s.meth==='biga'&&!lim.biga)v.push(bigaReason(s));
-  const t=teqMain(s);if(t>lim.teq+1e-9)v.push(`Gare zu lang (${nf(t)} von höchstens ${nf(lim.teq)} umgerechneten Stunden)`);
+  const t=teqLim(s);if(t>lim.teq+1e-9)v.push(`Gare zu lang (${nf(t)} von höchstens ${nf(lim.teq)} umgerechneten Stunden)`);
   return v;
 }
 function enforce(lim){
@@ -591,19 +517,20 @@ function enforce(lim){
   if(st.h>lim.h){st.h=lim.h;notes.push('Hydration')}
   if((st.meth==='poolish'&&!lim.pool)||(st.meth==='biga'&&!lim.biga)){st.meth='direkt';notes.push('Teigführung')}
   let ch=false,guard=0;
-  while(teqMain()>lim.teq+1e-9&&guard++<300){if(st.sh>0)st.sh--;else if(st.kh>1)st.kh--;else break;ch=true}
+  while(teqLim()>lim.teq+1e-9&&guard++<300){if(st.sh>0)st.sh--;else if(st.kh>1)st.kh--;else break;ch=true}
   if(ch)notes.push('Gare-Zeiten');
   return notes;
 }
-function maxFor(key,hi,lo,lim){for(let x=hi;x>=lo;x--)if(teqMain({...st,[key]:x})<=lim.teq+1e-9)return x;return lo}
+function maxFor(key,hi,lo,lim){for(let x=hi;x>=lo;x--)if(teqLim({...st,[key]:x})<=lim.teq+1e-9)return x;return lo}
 function flourSummary(lim,rt){
-  const rT=rate(rt),room=lim.teq/rT,fr=(lim.teq-2*rT)/FRIDGE+2;
+  const rT=rate(rt),room=lim.teq/rT,fr=(lim.teq-2*rT)/FRIDGE_LIM+2;
   return `Mit diesem Mehl: Hydration bis <b>${lim.h} %</b>, Gare bis etwa <b>${nf(room)} h</b> bei ${rt} °C oder <b>${nf(fr)} h</b> im Kühlschrank (inkl. 2 h draußen). Poolish: ${lim.pool?'ja':'nein'} · Biga: ${lim.biga?'ja':'nein'}.`;
 }
 
 /* ---------- Rechner rendern ---------- */
 function setSeg(){for(const seg of document.querySelectorAll('.seg[data-key]'))for(const b of seg.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===st[seg.dataset.key])}
 function render(){
+  if(st.meth==='sauer')st.meth='direkt';
   if(!st.ftManual)st.ft=st.rt;
   const lim=limits(st),hard=lim&&!st.expert;
   const adj=hard?enforce(lim):[];
@@ -633,7 +560,6 @@ function render(){
   $('nBox').hidden=st.mode!=='pizzen';$('flourBox').hidden=st.mode!=='mehl';
   $('poolBox').hidden=st.meth!=='poolish';$('bigaBox').hidden=st.meth!=='biga';$('ytField').hidden=st.meth==='sauer';
   $('bigaInfo').textContent=r.pre?.kind==='biga'?`Biga reift bei ${st.rt} °C etwa ${nf(r.pre.hours)} h (klassisch 16–18 h bei 16–18 °C). ${r.mainYeast>0?'Der Hauptteig bekommt noch etwas Hefe dazu.':'Bei diesem Anteil kommt keine weitere Hefe in den Hauptteig.'}`:'';
-  $('sauerInfo').textContent=st.meth==='sauer'?'Mit aktivem Anstellgut (100 % Hydration, 4–6 h nach dem Füttern). Die Menge richtet sich nach Gehzeit und Temperatur.':'';
   $('khInfo').textContent=st.kl==='kuehl'&&st.kh>=3?'Die letzten 2 h davon liegen die Teiglinge draußen zum Akklimatisieren (steht im Zeitplan).':'';
   setSeg();
   const methOff=[];
@@ -670,11 +596,16 @@ function render(){
   if(st.sugarOn)html+=row('Zucker',nf(st.sugar,1)+' %',g(r.sugar));
   $('rows').innerHTML=html;
 
-  const tiny=st.meth!=='sauer'&&r.mainYeast>0.004&&(st.yt==='frisch'?r.mainYeast<1:r.mainYeast<0.35);
-  $('yeastTip').innerHTML=tiny?`<div class="tip"><strong>Tipp für kleine Hefemengen:</strong> Löse 1 g ${yName} in 100 g von deinem Wasser auf und nimm davon <b>${nf(r.mainYeast*100)} g</b>. Das zählt zum Wasser, du nimmst also insgesamt nicht mehr Wasser.</div>`:'';
+  const hasY=st.meth!=='sauer'&&r.mainYeast>0.004,dryY=st.yt==='trocken';
+  const tiny=hasY&&(dryY?r.mainYeast<1:r.mainYeast<1);
+  let tipH='';
+  if(hasY&&dryY&&r.mainYeast<1)tipH+=`<div class="tip"><strong>Unter 1 g Trockenhefe wird es unzuverlässig:</strong> So kleine Mengen kann eine Küchenwaage kaum genau wiegen, und Trockenhefe verliert in kaltem Wasser einen Teil ihrer Kraft. Nimm hier besser <b>${g(r.mainYeast*3)} g Frischhefe</b>.</div>`;
+  else if(tiny)tipH+=`<div class="tip"><strong>Tipp für kleine Hefemengen:</strong> Löse 1 g ${yName} in 100 g von deinem Wasser auf und nimm davon <b>${nf(r.mainYeast*100)} g</b>. Das zählt zum Wasser, du nimmst also insgesamt nicht mehr Wasser.</div>`;
+  if(hasY&&dryY)tipH+=`<div class="tip"><strong>Trockenhefe richtig ansetzen:</strong> Erst in etwa 50 g lauwarmem Wasser (35–40 °C) auflösen und 10 Minuten stehen lassen, dann zum Teig geben. Das zählt zum Wasser. In kaltem Wasser verliert Trockenhefe deutlich an Triebkraft.</div>`;
+  $('yeastTip').innerHTML=tipH;
 
   const tot=r.hours+(p&&p.hours?p.hours:0);
-  $('flourHint').textContent=`Dein Mehl: ${FNAME(st.flourType)}, ${nf(st.protein,1)} g Eiweiß. Die Gare nutzt ${nf(Math.min(r.teq,999))} von höchstens ${nf(lim.teq)} umgerechneten Stunden.`;
+  $('flourHint').textContent=`Dein Mehl: ${FNAME(st.flourType)}, ${nf(st.protein,1)} g Eiweiß. Die Gare nutzt ${nf(Math.min(teqLim(),999))} von höchstens ${nf(lim.teq)} umgerechneten Stunden.`;
 
   const w=[...r.warn];
   if(adj.length)w.push(`An dein Mehl angepasst: ${adj.join(', ')}. Mit „Ich weiß, was ich tue“ kannst du die Grenzen aufheben.`);
@@ -754,7 +685,7 @@ async function copyText(txt,btn,label){
 const PUBLIC_URL='https://teigliebe.github.io/rechner/'; // Hier später die eigene Adresse eintragen, z. B. 'https://name.github.io/teigrechner/'
 const SK=['mode','n','flourIn','w','h','s','meth','pAnteil','pH','bAnteil','yt','rt','sh','sl','kh','kl','oilOn','oil','sugarOn','sugar','td','fric','loss','flourType','protein','oven','ovenModel','topT','botT','stoneT','flame','houseT','base','knead','form'];
 const RANGES={n:[1,40],flourIn:[100,20000],w:[150,400],h:[55,80],s:[2,3.5],pAnteil:[10,60],pH:[6,24],bAnteil:[20,100],rt:[16,28],sh:[0,96],kh:[1,72],oil:[.5,5],sugar:[.5,3],td:[20,27],fric:[0,10],protein:[5,20],topT:[200,500],botT:[200,500],stoneT:[300,550],houseT:[180,300],knead:[5,60],form:[5,40]};
-const ENUMS={mode:['pizzen','mehl'],meth:['direkt','poolish','biga','sauer'],yt:['frisch','trocken'],sl:['raum','kuehl'],kl:['raum','kuehl'],oven:['elektro','gas','haus'],flame:['voll','mittel','klein'],base:['stein','stahl','blech'],flourType:FLOURS.map(f=>f[0])};
+const ENUMS={mode:['pizzen','mehl'],meth:['direkt','poolish','biga'],yt:['frisch','trocken'],sl:['raum','kuehl'],kl:['raum','kuehl'],oven:['elektro','gas','haus'],flame:['voll','mittel','klein'],base:['stein','stahl','blech'],flourType:FLOURS.map(f=>f[0])};
 function shareBase(){
   if(PUBLIC_URL)return PUBLIC_URL;
   const h=location.hostname;
@@ -822,7 +753,7 @@ function parseSummary(text){
   const mPo=t.match(/Poolish\s*(\d+)\s*%\s*\((\d+)\s*h\)/i),mB=t.match(/Biga\s*(\d+)\s*%/i);
   if(mPo){ns.meth='poolish';ns.pAnteil=clamp(+mPo[1],10,60);ns.pH=clamp(+mPo[2],6,24)}
   else if(mB){ns.meth='biga';ns.bAnteil=clamp(+mB[1],20,100)}
-  else if(/Sauerteig/i.test(t))ns.meth='sauer';else ns.meth='direkt';
+  else ns.meth='direkt';
   ns.yt=/Trockenhefe/i.test(t)?'trocken':'frisch';
   const mO=t.match(/(\d+(?:[.,]\d+)?)\s*%\s*Öl/i),mZ=t.match(/(\d+(?:[.,]\d+)?)\s*%\s*Zucker/i);
   ns.oilOn=!!mO;if(mO)ns.oil=clamp(num(mO[1]),.5,5);ns.sugarOn=!!mZ;if(mZ)ns.sugar=clamp(num(mZ[1]),.5,3);
@@ -907,31 +838,15 @@ function renderRecs(){
 }
 function saveRecs(){if(!save(K_REC,recs))$('rMsg').textContent='Speichern ist in diesem Browser nicht möglich.'}
 
-/* ---------- Quellen ---------- */
-function renderRefs(){
-  let rows='',inRange=0,cnt=0;
-  for(const [k,cond,txt,val,rh,T,fh,pro] of REFS){
-    const app=yeastFor(rh*rate(T)+fh*FRIDGE),ratio=app/val;
-    if(!pro){cnt++;if(ratio>=0.5&&ratio<=2)inRange++}
-    const verdict=pro?'<span class="small">Profi, nicht vergleichbar</span>':ratio>=0.67&&ratio<=1.5?'<span class="ok">nah dran</span>':ratio>1?`<span class="off">App ${nf(ratio,1)}× mehr</span>`:`<span class="off">App ${nf(1/ratio,1)}× weniger</span>`;
-    rows+=`<tr><td><a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0].split(':')[0]}</a></td><td>${cond}</td><td>${txt}</td><td class="r">${pct(app)} %</td><td>${verdict}</td></tr>`;
-  }
-  $('refTable').innerHTML=`<thead><tr><th>Quelle</th><th>Gare</th><th>Quelle sagt</th><th class="r">App</th><th>Einordnung</th></tr></thead><tbody>${rows}</tbody>`;
-  $('refSummary').textContent=`Bei ${inRange} von ${cnt} Haushaltsrezepten liegt die App höchstens beim Doppelten oder bei der Hälfte des veröffentlichten Werts. Die Quellen selbst unterscheiden sich untereinander teils um das Fünffache, je nach Hefe, Mehl, Kühlschrank und Küche.`;
-  const rT=rate(21);
-  $('flourTable').innerHTML=`<thead><tr><th>Eiweiß (Weizen 405/550)</th><th class="r">Gare max. Raum</th><th class="r">Gare max. Kühlschrank</th><th class="r">Hydration max.</th><th>Poolish</th><th>Biga</th></tr></thead><tbody>${BANDS.map(b=>`<tr><td>${b[6]}</td><td class="r">≈ ${nf(b[2]/rT)} h</td><td class="r">≈ ${nf((b[2]-2*rT)/FRIDGE+2)} h</td><td class="r">${b[3]} %</td><td>${b[4]?'ja':'nein'}</td><td>${b[5]?'ja':'nein'}</td></tr>`).join('')}</tbody>`;
-  $('srcList').innerHTML=Object.values(SRC).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
-}
 
 /* ---------- Navigation ---------- */
-const VIEWS=['rechner','timer','rezepte','quellen'];
+const VIEWS=['rechner','timer','rezepte'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'rechner';
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.view===v),a.dataset.view===v&&a.setAttribute('aria-current','page');
   if(v==='timer'){renderBack();renderGare()}
   if(v==='rezepte'){if(!$('rName').value)$('rName').value=defName();renderRecs()}
-  if(v==='quellen')renderRefs();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
